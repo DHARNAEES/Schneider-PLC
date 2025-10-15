@@ -1,0 +1,32 @@
+Working Principle / Theory
+
+This project operates on the concept of sequential control using a Programmable Logic Controller (PLC). The system ensures that multiple machines — namely the Feeder Conveyor, Crusher Unit, Product Conveyor, and Lubricating Oil Valve — operate in a fixed order with accurate time delays, preventing sudden load changes and ensuring safe, coordinated operation.
+
+The process is controlled using two pushbutton switches:
+
+ON Pushbutton: Initiates the starting sequence.
+
+OFF Pushbutton: Initiates the stopping sequence.
+
+When the ON pushbutton is pressed, the PLC executes the start sequence in the following order:
+
+The Feeder Conveyor turns ON instantly to begin feeding material.
+
+After 20 seconds, the Crusher Unit is turned ON using a TON (On-Delay Timer) to allow time for the feeder to stabilize.
+
+After another 15 seconds, the Product Conveyor is turned ON to carry away the crushed material.
+Throughout the sequence, the Feeder Conveyor and Crusher remain ON while the Product Conveyor is operating.
+
+When the OFF pushbutton is pressed, the PLC follows the reverse stop sequence:
+
+The Feeder Conveyor stops immediately to prevent feeding new material.
+
+After 20 seconds, the Crusher Unit stops, ensuring all material inside is processed completely.
+
+After another 15 seconds, the Product Conveyor stops.
+
+Finally, the Lubricating Oil Valve turns ON for 15 seconds to provide lubrication and ensure smooth shutdown of mechanical parts.
+
+The TON (On-Delay Timer) plays a crucial role in this process. Each TON timer begins counting when its input condition is true and activates its output only after the preset time has elapsed. By assigning appropriate time delays to each timer, the PLC controls the precise timing of every device in the sequence.
+
+This method of control ensures smooth startup and shutdown, prevents mechanical strain, and enhances system reliability. Such automation logic is widely used in industrial conveyor and crusher systems, where timing and coordination between machines are critical for safe and efficient operation.

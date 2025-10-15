@@ -1,0 +1,27 @@
+Project Description
+
+This project demonstrates the sequential ON/OFF operation of a Feeder Conveyor, Crusher Unit, Product Conveyor, and Lubricating Oil Valve using a Programmable Logic Controller (PLC). The system is controlled using two pushbutton switches — one for starting (ON) and another for stopping (OFF). Each output device operates in a defined time-based sequence to ensure safe and smooth operation of the crushing process.
+
+When the ON pushbutton is pressed, the Feeder Conveyor starts immediately to feed material into the system. After a delay of 20 seconds, the Crusher Unit turns ON to begin the crushing process. Then, after an additional 15 seconds, the Product Conveyor starts operating to carry away the crushed material. During this ON sequence, all previously started devices (Feeder and Crusher) remain ON while the next one is activated. This ensures continuous and properly timed operation without overload.
+
+When the OFF pushbutton is pressed, the system follows a reverse sequential OFF sequence. The Feeder Conveyor stops instantly to prevent feeding new material. After a 20-second delay, the Crusher Unit turns OFF to allow all material inside it to be processed completely. Then, after another 15 seconds, the Product Conveyor stops. Finally, the Lubricating Oil Valve opens for 15 seconds to apply oil for smooth shutdown and to reduce wear on mechanical components. After 15 seconds, it automatically turns OFF.
+
+In this project, TON (On-Delay Timers) are used to control the delays between each operation. The TON timer is activated when its input becomes true and outputs a signal only after the preset time has elapsed. This feature is ideal for creating time-based sequences like this, where each device must start or stop after a specific delay. By using multiple TON timers, each output is activated in the desired order with accurate timing.
+
+This sequential control system improves machine safety, operational efficiency, and process reliability. It is commonly applied in industrial conveyor and crusher systems where proper timing between equipment is essential for smooth operation and mechanical protection.
+
+Would you like me to format this into a GitHub README.md layout (with headings and bullet points) for easy upload next?
+
+You said:
+As objective 
+ChatGPT said:
+
+Here’s a clear and concise Objective section written based on your project 👇
+
+Objective
+
+The objective of this project is to design and implement a sequential ON/OFF control system for a Feeder Conveyor, Crusher Unit, Product Conveyor, and Lubricating Oil Valve using a Programmable Logic Controller (PLC). The system aims to achieve smooth, safe, and time-coordinated operation through pushbutton controls and timer functions.
+
+When the ON pushbutton is pressed, each output device should turn ON in a fixed time sequence — the Feeder Conveyor starts instantly, the Crusher Unit after 20 seconds, and the Product Conveyor after another 15 seconds. Similarly, when the OFF pushbutton is pressed, all devices turn OFF in reverse order with the same time delays, followed by the Lubricating Oil Valve operating for 15 seconds to ensure proper shutdown and lubrication.
+
+The main goal is to ensure safe startup and shutdown, prevent mechanical damage, and maintain process efficiency by using TON (On-Delay) timers to control the timing of each output in sequence.
